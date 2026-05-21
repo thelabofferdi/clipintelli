@@ -1,0 +1,58 @@
+{
+  "name": "clipintelli",
+  "version": "1.0.0",
+  "description": "Intelligent Clipboard Manager with AI",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron . --disable-gpu --disable-software-rasterizer --no-sandbox --disable-dev-shm-usage",
+    "start:gpu": "electron .",
+    "build": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "clipboard",
+    "ai",
+    "productivity"
+  ],
+  "author": {
+    "name": "Fernandez KOUAGOU",
+    "email": "kouagoufernandez2@gmail.com"
+  },
+  "homepage": "https://github.com/clipintelli/clipintelli",
+  "license": "MIT",
+  "dependencies": {
+    "@ai-sdk/deepinfra": "^2.0.51",
+    "ai": "^6.0.185",
+    "sql.js": "^1.14.1",
+    "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.clipintelli.app",
+    "productName": "ClipIntelli",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": ["deb", "AppImage"],
+      "icon": "assets/icon.png",
+      "category": "Utility"
+    }
+  }
+}
